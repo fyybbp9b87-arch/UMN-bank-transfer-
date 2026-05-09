@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMN Infinite Bank</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#101010;
+    color:white;
+}
+
+header{
+    background:#7b0000;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#1c1c1c;
+    border:2px solid #0f8f3f;
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+input, select, button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+input, select{
+    background:#2b2b2b;
+    color:white;
+}
+
+button{
+    background:#0f8f3f;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#14b84f;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #333;
+}
+
+th{
+    background:#222;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏦 UNITED MELON NATIONS BANK</h1>
+<p>Infinite Crowns • Infinite Seeds • Live Transfers</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Transfer Seeds</h2>
+
+<select id="seedSender"></select>
+
+<select id="seedReceiver"></select>
+
+<input type="number"
+id="seedAmount"
+placeholder="Seeds Amount">
+
+<button onclick="sendSeeds()">
+Send Seeds
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Transfer Crowns</h2>
+
+<select id="crownSender"></select>
+
+<select id="crownReceiver"></select>
+
+<input type="number"
+id="crownAmount"
+placeholder="Crowns Amount">
+
+<button onclick="sendCrowns()">
+Send Crowns
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Citizen Accounts</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Citizen</th>
+<th>Seeds</th>
+<th>Crowns</th>
+</tr>
+</thead>
+
+<tbody id="citizenTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let citizens = [
+
+{
+    name:"Keng Macsen",
+    seeds:Infinity,
+    crowns:Infinity
+},
+
+{
+    name:"James Forrester",
+    seeds:0,
+    crowns:0
+},
+
+{
+    name:"Baxter Piper",
+    seeds:0,
+    crowns:0
+},
+
+{
+    name:"Jonah Tabner",
+    seeds:0,
+    crowns:0
+},
+
+{
+    name:"Zachery Warral",
+    seeds:0,
+    crowns:0
+},
+
+{
+    name:"Elliot Davies",
+    seeds:0,
+    crowns:0
+}
+
+];
+
+function displayValue(value){
+
+    return value === Infinity
+    ? "∞ Infinite"
+    : value.toLocaleString();
+}
+
+function renderCitizens(){
+
+    const table =
+    document.getElementById("citizenTable");
+
+    const seedSender =
+    document.getElementById("seedSender");
+
+    const seedReceiver =
+    document.getElementById("seedReceiver");
+
+    const crownSender =
+    document.getElementById("crownSender");
+
+    const crownReceiver =
+    document.getElementById("crownReceiver");
+
+    table.innerHTML = "";
+
+    seedSender.innerHTML = "";
+    seedReceiver.innerHTML = "";
+
+    crownSender.innerHTML = "";
+    crownReceiver.innerHTML = "";
+
+    citizens.forEach((citizen,index)=>{
+
+        table.innerHTML += `
+        <tr>
+
+        <td>${citizen.name}</td>
+
+        <td>
+        🌱 ${displayValue(citizen.seeds)}
+        </td>
+
+        <td>
+        👑 ${displayValue(citizen.crowns)}
+        </td>
+
+        </tr>
+        `;
+
+        seedSender.innerHTML += `
+        <option value="${index}">
+        ${citizen.name}
+        </option>
+        `;
+
+        seedReceiver.innerHTML += `
+        <option value="${index}">
+        ${citizen.name}
+        </option>
+        `;
+
+        crownSender.innerHTML += `
+        <option value="${index}">
+        ${citizen.name}
+        </option>
+        `;
+
+        crownReceiver.innerHTML += `
+        <option value="${index}">
+        ${citizen.name}
+        </option>
+        `;
+    });
+}
+
+function sendSeeds(){
+
+    const sender =
+    Number(document.getElementById("seedSender").value);
+
+    const receiver =
+    Number(document.getElementById("seedReceiver").value);
+
+    const amount =
+    Number(document.getElementById("seedAmount").value);
+
+    if(sender === receiver){
+
+        alert("Choose different citizens.");
+        return;
+    }
+
+    if(amount <= 0){
+
+        alert("Enter valid amount.");
+        return;
+    }
+
+    if(citizens[sender].seeds !== Infinity){
+
+        if(citizens[sender].seeds < amount){
+
+            alert("Not enough Seeds.");
+            return;
+        }
+
+        citizens[sender].seeds -= amount;
+    }
+
+    if(citizens[receiver].seeds !== Infinity){
+
+        citizens[receiver].seeds += amount;
+    }
+
+    renderCitizens();
+
+    alert(
+        citizens[sender].name +
+        " sent " +
+        amount.toLocaleString() +
+        " Seeds to " +
+        citizens[receiver].name
+    );
+}
+
+function sendCrowns(){
+
+    const sender =
+    Number(document.getElementById("crownSender").value);
+
+    const receiver =
+    Number(document.getElementById("crownReceiver").value);
+
+    const amount =
+    Number(document.getElementById("crownAmount").value);
+
+    if(sender === receiver){
+
+        alert("Choose different citizens.");
+        return;
+    }
+
+    if(amount <= 0){
+
+        alert("Enter valid amount.");
+        return;
+    }
+
+    if(citizens[sender].crowns !== Infinity){
+
+        if(citizens[sender].crowns < amount){
+
+            alert("Not enough Crowns.");
+            return;
+        }
+
+        citizens[sender].crowns -= amount;
+    }
+
+    if(citizens[receiver].crowns !== Infinity){
+
+        citizens[receiver].crowns += amount;
+    }
+
+    renderCitizens();
+
+    alert(
+        citizens[sender].name +
+        " sent " +
+        amount.toLocaleString() +
+        " Crowns to " +
+        citizens[receiver].name
+    );
+}
+
+renderCitizens();
+
+</script>
+
+</body>
+</html>
